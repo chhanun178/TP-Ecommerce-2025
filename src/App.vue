@@ -1,37 +1,35 @@
+<script setup lang="ts"></script>
+
 <template>
-  <div id="app">
-    <ButtonComponents @click="onClickButton">Click Me!</ButtonComponents>
-
-    <CategoryComponents name="Electronics" image="https://via.placeholder.com/100" />
-
-    <PromotionComponents
-      title="Super Sale!"
-      description="Up to 50% off"
-      image="https://via.placeholder.com/150"
-      @click="onClickPromotion"
-    />
-  </div>
+  <CategoryComponent />
+  <PosterComponent />
 </template>
 
-<script lang="ts">
-import ButtonComponents from './components/ButtonComponents.vue'
-import CategoryComponents from './components/CategoryComponents.vue'
-import PromotionComponents from './components/PromotionComponents.vue'
-
-export default {
-  name: 'App',
-  components: {
-    ButtonComponents,
-    CategoryComponents,
-    PromotionComponents,
-  },
-  methods: {
-    onClickButton() {
-      alert('Button clicked!')
-    },
-    onClickPromotion() {
-      alert('Promotion clicked!')
-    },
-  },
+<style scoped>
+header {
+  line-height: 1.5;
 }
-</script>
+
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+@media (min-width: 1024px) {
+  header {
+    display: flex;
+    place-items: center;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .logo {
+    margin: 0 2rem 0 0;
+  }
+
+  header .wrapper {
+    display: flex;
+    place-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+</style>
